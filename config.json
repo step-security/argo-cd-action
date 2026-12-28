@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "clowdhaus/argo-cd-action",
-    "synced_tag": "v4.2.0",
-    "synced_commit": "946f488cf2607049c2e6ca86902ac50783927ec1",
+    "synced_tag": "v4.2.1",
+    "synced_commit": "f6aa6fa5b839b45c50f26140ca844d977fb27572",
     "archived": false
   },
   "build": {

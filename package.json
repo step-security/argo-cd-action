@@ -1,5 +1,5 @@
 {
-  "name": "argo-cd-action",
+  "name": "@step-security/argo-cd-action",
   "version": "0.0.0",
   "private": true,
   "description": "GitHub action for executing Argo CD",
@@ -19,29 +19,30 @@
   },
   "license": "Apache-2.0",
   "author": "step-security",
+  "publisher": "step-security",
   "main": "src/index.ts",
   "scripts": {
     "all": "npm run lint && npm run test && npm run compile",
     "test": "vitest run",
     "compile": "esbuild src/index.ts --bundle --platform=node --target=node24 --minify --outfile=dist/index.js",
-    "lint": "eslint . --quiet --fix"
+    "lint": "biome check --write"
   },
   "dependencies": {
-    "@actions/core": "^3.0.0",
+    "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
     "@actions/tool-cache": "^4.0.0",
-    "@octokit/auth-action": "^6.0.2",
-    "@octokit/rest": "^22.0.1",
-    "axios": "^1.11.0",
-    "string-argv": "^0.3.2"
+    "axios": "^1.23.0",
+    "string-argv": "^0.4.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^25.3.5",
-    "esbuild": "^0.25.4",
-    "eslint": "^10.0.2",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.56.1",
-    "vitest": "^4.0.18"
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
   }
 }
