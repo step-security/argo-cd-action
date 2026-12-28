@@ -7,14 +7,18 @@ on:
         description: "Base branch to create the PR against"
         required: true
         default: "main"
-      package_manager:
-        description: "Specify package manager if available (npm or yarn or pnpm)"
+      mode:
+        description: "Run mode: cherry-pick or verify"
         required: false
-        default: "yarn"
+        default: "cherry-pick"
       script:
         description: "Specify the npm/yarn script to run if available"
         required: false
-        default: "yarn all"
+        default: "npm run all"
+      node_version:
+        description: "Specify Node.js version (e.g., '18', '20', 'lts/*')"
+        required: false
+        default: "24"
   pull_request:
     types: [labeled, opened, synchronize]
 
@@ -35,3 +39,4 @@ jobs:
       package_manager: ${{inputs.package_manager}}
       script: ${{inputs.script}}
       mode: ${{ github.event_name == 'pull_request' && 'verify' || inputs.mode }}
+      node_version: "${{ inputs.node_version || '24' }}"

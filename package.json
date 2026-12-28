@@ -21,33 +21,27 @@
   "author": "step-security",
   "main": "src/index.ts",
   "scripts": {
-    "all": "yarn lint && yarn compile",
-    "compile": "ncc build -m",
+    "all": "npm run lint && npm run test && npm run compile",
+    "test": "vitest run",
+    "compile": "esbuild src/index.ts --bundle --platform=node --target=node24 --minify --outfile=dist/index.js",
     "lint": "eslint . --quiet --fix"
   },
-  "lint-staged": {
-    "*.ts": [
-      "eslint --fix",
-      "git add"
-    ]
-  },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/exec": "^1.1.1",
-    "@actions/tool-cache": "^2.0.2",
-    "@octokit/auth-action": "^6.0.1",
-    "@octokit/rest": "^22.0.0",
+    "@actions/core": "^3.0.0",
+    "@actions/exec": "^3.0.0",
+    "@actions/tool-cache": "^4.0.0",
+    "@octokit/auth-action": "^6.0.2",
+    "@octokit/rest": "^22.0.1",
     "axios": "^1.11.0",
     "string-argv": "^0.3.2"
   },
   "devDependencies": {
-    "@eslint/js": "^9.34.0",
-    "@types/node": "^24.3.0",
-    "@vercel/ncc": "^0.38.3",
-    "eslint": "^9.34.0",
-    "lint-staged": "^16.1.5",
-    "semantic-release": "^24.2.7",
-    "typescript": "^5.9.2",
-    "typescript-eslint": "^8.41.0"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.3.5",
+    "esbuild": "^0.25.4",
+    "eslint": "^10.0.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^4.0.18"
   }
 }
